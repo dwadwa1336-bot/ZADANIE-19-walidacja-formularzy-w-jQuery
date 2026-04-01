@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Rejestracja - Walidacja na żywo</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        .form-group { margin-bottom: 15px; width: 300px; }
+        input { width: 100%; padding: 8px; box-sizing: border-box; }
+        .error { color: red; font-size: 12px; height: 15px; margin-top: 5px; }
+        button:disabled { opacity: 0.5; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+
+    <h2>Zarejestruj się</h2>
+
+    <form id="regForm">
+        <div class="form-group">
+            <input type="text" id="name" placeholder="Imię">
+            <div id="nameErr" class="error"></div>
+        </div>
+
+        <div class="form-group">
+            <input type="email" id="email" placeholder="Email">
+            <div id="emailErr" class="error"></div>
+        </div>
+
+        <div class="form-group">
+            <input type="password" id="password" placeholder="Hasło (min. 6 znaków)">
+            <div id="passwordErr" class="error"></div>
+        </div>
+
+        <div class="form-group">
+            <input type="password" id="confirm" placeholder="Potwierdź hasło">
+            <div id="confirmErr" class="error"></div>
+        </div>
+
+        <button type="submit" id="submitBtn" disabled>Zarejestruj</button>
+    </form>
+
+    <script>
+        $(document).ready(function() {
+            function validate() {
+                let isValid = true;
+
+                
+                if ($('#name').val().trim() === "") {
+                    $('#nameErr').text("Pole nie może być puste");
+                    isValid = false;
+                } else {
+                    $('#nameErr').text("");
+                }
+
+                
+                let emailReg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailReg.test($('#email').val())) {
+                    $('#emailErr').text("Niepoprawny format email");
+                    isValid = false;
+                } else {
+                    $('#emailErr').text("");
+                }
+
+                
+                if ($('#password').val().length < 6) {
+                    $('#passwordErr').text("Hasło musi mieć min. 6 znaków");
+                    isValid = false;
+                } else {
+                    $('#passwordErr').text("");
+                }
+
+                
+                if ($('#confirm').val() !== $('#password').val() || $('#confirm').val() === "") {
+                    $('#confirmErr').text("Hasła nie są identyczne");
+                    isValid = false;
+                } else {
+                    $('#confirmErr').text("");
+                }
+
+              
+                $('#submitBtn').prop('disabled', !isValid);
+            }
+
+            
+            $('input').on('keyup', validate);
+            
+            
+            $('#regForm').on('submit', function(e) {
+                e.preventDefault();
+                alert("Formularz wysłany poprawnie!");
+            });
+        });
+    </script>
+
+</body>
+</html>
